@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación: El Reino del Revés</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .slide {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.5s;
+        }
+        .slide.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+        }
+        .flowchart-box {
+            background-color: #f3f4f6;
+            border: 2px solid #d1d5db;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            text-align: center;
+            font-weight: 600;
+            min-width: 150px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .flowchart-arrow {
+            font-size: 2rem;
+            line-height: 1;
+            color: #6b7280;
+        }
+        .flowchart-split {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            width: 100%;
+        }
+        .flowchart-path {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-button {
+            background-color: #003f5c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .nav-button:hover {
+            background-color: #374c80;
+        }
+        .nav-button:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+        .carousel-item {
+            display: none;
+        }
+        .carousel-item.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 flex-grow flex flex-col">
+        <main>
+            <div id="presentation-container" class="w-full">
+                
+                 <div class="slide active">
+                    <header class="text-center">
+                        <img src="https://i.imgur.com/dDYOrEm.png" alt="Logo de la marca" class="mx-auto h-48 w-auto mb-8">
+                        <h1 class="text-4xl md:text-6xl font-black text-[#003f5c] uppercase tracking-wider">Bienvenidos</h1>
+                         <p class="mt-8 text-lg text-[#7a5195] font-bold">Usa los botones de abajo para navegar.</p>
+                    </header>
+                </div>
+
+                <div class="slide">
+                    <header class="text-center">
+                        <img src="https://i.imgur.com/XAphXYq.png" alt="Ilustración del Reino del Revés" class="mx-auto h-80 w-auto mb-8 rounded-lg shadow-lg">
+                        <h1 class="text-4xl md:text-6xl font-black text-[#003f5c] uppercase tracking-wider">El Reino del Revés</h1>
+                        <p class="mt-4 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">El reto de ver un mundo diferente.</p>
+                    </header>
+                </div>
+
+                <div class="slide">
+                    <section id="importancia">
+                        <h2 class="text-3xl font-bold text-center mb-8 text-[#003f5c]">Importancia del Reino</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                            <div class="bg-white rounded-lg shadow-xl p-6 flex flex-col justify-center">
+                                <h3 class="text-2xl font-bold text-center text-[#7a5195] mb-4">La "Obsesión" de Jesús</h3>
+                                <p class="text-lg text-gray-700 leading-relaxed text-justify">El tema central del mensaje de Jesús y el motivo fundamental de su misión fue el <strong class="text-[#7a5195]">Reino de Dios.</strong></p>
+                                <p class="mt-4 text-lg text-gray-700 leading-relaxed text-justify">La idea es tan central que se menciona 120 veces en los Evangelios, en contraste con "iglesia", que Jesús solo pronunció dos veces.</p>
+                            </div>
+                            <div class="bg-white rounded-lg shadow-xl p-6 flex flex-col justify-center">
+                                <h3 class="text-2xl font-bold text-center text-[#7a5195] mb-4">Reflejo del Carácter de Dios</h3>
+                                <p class="text-lg text-gray-700 leading-relaxed text-justify">El Reino de Dios es el lugar donde se refleja perfectamente el carácter y los valores de Dios, donde hay justicia, amor, sanidad, alegría, gracia, compasión y paz, porque así es quien lo gobierna.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="slide">
+                    <section id="manifiesto">
+                        <h2 class="text-3xl font-bold text-center mb-8 text-[#bc5090]">El Manifiesto de Jesús</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                            <div id="proclamation-trigger" class="bg-white rounded-lg shadow-xl p-6 cursor-pointer transition-transform duration-300 hover:scale-105">
+                                <h3 class="text-2xl font-bold text-center text-[#7a5195] mb-4">La Proclamación: Lucas 4:18-19</h3>
+                                 <blockquote class="text-lg text-gray-700 leading-relaxed border-l-4 border-[#7a5195] pl-4 italic text-justify">
+                                    "El Espíritu del Señor está sobre mí, porque me ha ungido para llevar la Buena Noticia a los pobres. Me ha enviado a proclamar que los cautivos serán liberados, que los ciegos verán, <strong class="text-green-600 font-semibold">que los oprimidos serán puestos en libertad</strong>, y que ha llegado el tiempo del favor del Señor."
+                                </blockquote>
+                                <p class="text-center mt-4 text-sm text-blue-600 font-semibold animate-pulse">(Haz clic aquí para revelar la profecía original)</p>
+                            </div>
+                            <div id="prophecy-target" class="bg-white rounded-lg shadow-xl p-6 hidden transition-opacity duration-700 ease-in-out">
+                                <h3 class="text-2xl font-bold text-center text-gray-800 mb-4">La Profecía: Isaías 61:1-2 (NTV)</h3>
+                                <blockquote class="text-lg text-gray-700 leading-relaxed border-l-4 border-gray-300 pl-4 italic text-justify">
+                                    "El Espíritu del SEÑOR Soberano está sobre mí, porque el SEÑOR me ha ungido para llevar buenas noticias a los pobres. Me ha enviado para consolar a los de corazón quebrantado y para proclamar que los cautivos serán liberados y que los prisioneros serán puestos en libertad. Él me ha enviado para proclamar el año del favor del SEÑOR y <span class="line-through text-red-500 font-semibold">el día de la venganza de nuestro Dios</span>..."
+                                </blockquote>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="slide">
+                    <section id="modificacion">
+                        <h2 class="text-3xl font-bold text-center mb-8 text-[#ef5675]">Lo que Jesús Añadió</h2>
+                        <div class="grid grid-cols-1">
+                            <div class="bg-white rounded-lg shadow-xl p-6 max-w-3xl mx-auto">
+                                <h3 class="text-2xl font-bold text-center text-[#7a5195] mb-4">La Fuente de la Libertad: Isaías 58:6 (NTV)</h3>
+                                <p class="text-center text-lg text-gray-700 mb-4 text-justify">La frase que Jesús añade en su proclamación, <strong class="text-green-600">"poner en libertad a los oprimidos"</strong>, no está en la cita original de Isaías 61. Sin embargo, se hace eco directo de otro pasaje poderoso del mismo profeta, definiendo el verdadero ayuno que agrada a Dios:</p>
+                                <blockquote class="text-lg text-gray-700 leading-relaxed border-l-4 border-[#7a5195] pl-4 italic mt-4 text-justify">
+                                    "No, esta es la clase de ayuno que quiero: pongan en libertad a los que están encarcelados injustamente; alivien la carga de los que trabajan para ustedes. Dejen en libertad a los oprimidos y suelten las cadenas que atan a la gente."
+                                </blockquote>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="slide">
+                    <section id="juan-vs-jesus">
+                        <h2 class="text-3xl font-bold text-center mb-8 text-[#ffa600]">Jesús vs. Juan el Bautista</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                             <div id="john-message-trigger" class="bg-white rounded-lg shadow-xl p-6 cursor-pointer transition-transform duration-300 hover:scale-105">
+                                <h3 class="text-2xl font-bold text-center text-[#ff764a] mb-4">El Mensaje de Juan</h3>
+                                <blockquote class="text-lg text-gray-700 leading-relaxed border-l-4 border-[#ff764a] pl-4 italic text-justify">
+                                    "¡Oh generación de víboras! ¿Quién os enseñó a huir de la ira venidera?... Y ya también el hacha está puesta a la raíz de los árboles; por tanto, todo árbol que no da buen fruto se corta y se echa en el fuego." <br> <span class="font-semibold not-italic">- Lucas 3:7-9 (Reina Valera 1960)</span>
+                                </blockquote>
+                                <p class="mt-4 text-center text-gray-600 text-justify">El enfoque de Juan era el <strong class="text-red-600">juicio inminente</strong> y la necesidad de huir de la ira de Dios.</p>
+                                <p class="text-center mt-4 text-sm text-blue-600 font-semibold animate-pulse">(Haz clic para contrastar con el proyecto de Jesús)</p>
+                            </div>
+                            <div id="jesus-project-target" class="bg-white rounded-lg shadow-xl p-6 hidden transition-opacity duration-700 ease-in-out">
+                                <h3 class="text-2xl font-bold text-center text-[#7a5195] mb-4">El Proyecto de Jesús</h3>
+                                <p class="text-lg text-gray-700 leading-relaxed text-justify">Aunque también llamaba al arrepentimiento, el enfoque de Jesús era radicalmente diferente.</p>
+                                <p class="mt-4 text-lg text-gray-700 leading-relaxed text-justify">Su mensaje no era sobre la destrucción, sino sobre la <strong class="text-green-600">reconstrucción</strong>. Se centraba en la <strong class="text-green-600">invitación</strong> al Reino, el <strong class="text-blue-600">Perdón</strong>, la <strong class="text-blue-600">Libertad</strong>, la sanidad y la restauración de vidas.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="slide">
+                    <section id="buena-noticia">
+                        <h2 class="text-3xl font-bold text-center mb-8 text-[#003f5c]">La Buena Noticia</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                            <div id="gospel-trigger" class="bg-white rounded-lg shadow-xl p-6 flex flex-col justify-center cursor-pointer transition-transform duration-300 hover:scale-105">
+                                <h3 class="text-2xl font-bold text-center text-[#7a5195] mb-4">Marcos 1:14-15 (RVR1960)</h3>
+                                <blockquote class="text-xl text-center text-gray-700 leading-relaxed italic text-justify">
+                                    "Después que Juan fue encarcelado, Jesús vino a Galilea predicando el evangelio del reino de Dios, diciendo: El tiempo se ha cumplido, y el reino de Dios se ha acercado; arrepentíos, y creed en el evangelio."
+                                </blockquote>
+                                <p class="text-center mt-4 text-sm text-blue-600 font-semibold animate-pulse">(Haz clic para ver el contexto)</p>
+                            </div>
+                            <div id="context-target" class="bg-white rounded-lg shadow-xl p-6 flex-col justify-center hidden transition-opacity duration-700 ease-in-out">
+                                <h3 class="text-2xl font-bold text-center text-[#7a5195] mb-4">Contexto del "Evangelio"</h3>
+                                <p class="text-lg text-gray-700 leading-relaxed text-justify">En el mundo grecorromano, el término hacía referencia a la “buena noticia”, normalmente relacionado con mensajes de <strong class="text-blue-600">victoria militar</strong> o la llegada de un <strong class="text-blue-600">nuevo emperador</strong>.</p>
+                                <p class="mt-4 text-lg text-gray-700 leading-relaxed text-justify">Se proclamaban “evangelios” cuando nacía el heredero del emperador, o cuando el emperador obtenía una gran victoria.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="slide">
+                    <section id="reino-ninos">
+                        <h2 class="text-3xl font-bold text-center mb-8 text-[#7a5195]">El Corazón del Reino: Como un Niño</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                            <div class="bg-white rounded-lg shadow-xl p-6">
+                                <h3 class="text-2xl font-bold text-center text-[#7a5195] mb-4">Mateo 18:1-5 (RVR1960)</h3>
+                                <blockquote class="text-lg text-gray-700 leading-relaxed border-l-4 border-[#7a5195] pl-4 italic text-justify">
+                                    "En aquel tiempo los discípulos vinieron a Jesús, diciendo: ¿Quién es el mayor en el reino de los cielos? Y llamando Jesús a un niño, lo puso en medio de ellos, y dijo: De cierto os digo, que si no os volvéis y os hacéis como niños, no entraréis en el reino de los cielos. Así que, cualquiera que se humille como este niño, ése es el mayor en el reino de los cielos. Y cualquiera que reciba en mi nombre a un niño como este, a mí me recibe."
+                                </blockquote>
+                            </div>
+                            <div class="bg-white rounded-lg shadow-xl p-6 relative overflow-hidden h-96">
+                                <div id="media-carousel" class="w-full h-full">
+                                    <div class="carousel-item active w-full h-full"><video src="https://i.imgur.com/b8JR8iN.mp4" class="w-full h-full object-contain" autoplay loop muted type="video/mp4"></video></div>
+                                    <div class="carousel-item w-full h-full"><img src="https://i.imgur.com/hu0PCaz.jpeg" class="w-full h-full object-contain"></div>
+                                    <div class="carousel-item w-full h-full"><img src="https://i.imgur.com/mfNTbYn.jpeg" class="w-full h-full object-contain"></div>
+                                    <div class="carousel-item w-full h-full"><video src="https://i.imgur.com/Zr2oZ2n.mp4" class="w-full h-full object-contain" autoplay loop muted type="video/mp4"></video></div>
+                                    <div class="carousel-item w-full h-full"><video src="https://i.imgur.com/YxIm4qS.mp4" class="w-full h-full object-contain" autoplay loop muted type="video/mp4"></video></div>
+                                    <div class="carousel-item w-full h-full"><img src="https://i.imgur.com/3SuYGqd.jpeg" class="w-full h-full object-contain"></div>
+                                </div>
+                                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-4">
+                                    <button id="carousel-prev" class="bg-black bg-opacity-50 text-white rounded-full p-2 hover:bg-opacity-75">‹</button>
+                                    <button id="carousel-next" class="bg-black bg-opacity-50 text-white rounded-full p-2 hover:bg-opacity-75">›</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="slide">
+                    <section id="fiesta-rey">
+                        <h2 class="text-3xl font-bold text-center mb-8 text-[#bc5090]">La Fiesta del Rey: ¿Tienes tu invitación?</h2>
+                        <div class="grid grid-cols-1">
+                            <div class="bg-white rounded-lg shadow-xl p-6 max-w-4xl mx-auto">
+                                <h3 class="text-2xl font-bold text-center text-[#7a5195] mb-4">Mateo 22:1-14 (NTV)</h3>
+                                <blockquote class="text-md text-gray-700 leading-relaxed border-l-4 border-[#7a5195] pl-4 italic text-justify">
+                                    Jesús también les contó otras parábolas. Dijo: «El reino del cielo es como un rey que preparó una gran fiesta de bodas para su hijo. Cuando el banquete estuvo listo, envió a sus sirvientes a llamar a los invitados, pero todos se negaron a ir. »Entonces envió a otros sirvientes a decirles: “¡El banquete está preparado! Se han matado los toros y las reses engordadas, y todo está listo. ¡Vengan a la fiesta!”. »Pero la gente a la que había invitado no hizo caso. Uno se fue a su campo, otro a su negocio. Otros agarraron a los mensajeros, los insultaron y los mataron. »El rey se puso furioso y envió a su ejército para que destruyera a los asesinos y quemara la ciudad de ellos. Y les dijo a sus sirvientes: “La fiesta de bodas está lista y la gente que invité no es digna de venir. Ahora salgan a las esquinas de las calles e inviten a todo el que vean”. »Así que los sirvientes salieron a las calles e invitaron a todos los que encontraron, buenos y malos, y el salón del banquete se llenó de invitados. »Cuando el rey entró para ver a los invitados, notó que un hombre no llevaba puesta la ropa de bodas apropiada. “Amigo —le preguntó—, ¿cómo es que estás aquí sin la ropa de bodas?”. Pero el hombre no tuvo respuesta. »Entonces el rey dijo a sus ayudantes: “Átenlo de pies y manos y arrójenlo a la oscuridad de afuera, donde habrá llanto y rechinar de dientes”. »Pues muchos son los llamados, pero pocos los escogidos».
+                                </blockquote>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="slide">
+                    <section id="tesoro-escondido">
+                        <h2 class="text-3xl font-bold text-center mb-8 text-[#ef5675]">El Reino de Dios: Un tesoro escondido</h2>
+                        <div class="grid grid-cols-1">
+                            <div class="bg-white rounded-lg shadow-xl p-6 max-w-3xl mx-auto">
+                                <h3 class="text-2xl font-bold text-center text-[#7a5195] mb-4">Mateo 13:44 (NTV)</h3>
+                                <blockquote class="text-xl text-center text-gray-700 leading-relaxed italic mt-4 text-justify">
+                                    "El reino del cielo es como un tesoro escondido que un hombre descubrió en un campo. En su entusiasmo, lo escondió nuevamente y vendió todo lo que tenía para obtener el dinero suficiente y comprar el campo."
+                                </blockquote>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="slide">
+                    <section id="semilla-mostaza">
+                        <h2 class="text-3xl font-bold text-center mb-8 text-[#ffa600]">La Semilla de Mostaza: El Reino Crece</h2>
+                        <div class="grid grid-cols-1">
+                            <div class="bg-white rounded-lg shadow-xl p-6 max-w-3xl mx-auto">
+                                <h3 class="text-2xl font-bold text-center text-[#7a5195] mb-4">Lucas 13:18-19 (RVR1960)</h3>
+                                <blockquote class="text-xl text-center text-gray-700 leading-relaxed italic mt-4 text-justify">
+                                    "Y dijo: ¿A qué es semejante el reino de Dios, y con qué lo compararé? Es semejante al grano de mostaza, que un hombre tomó y sembró en su huerto; y creció, y se hizo árbol grande, y las aves del cielo anidaron in sus ramas."
+                                </blockquote>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                
+                <div class="slide">
+                    <section id="prioridades-reino">
+                        <h2 class="text-3xl font-bold text-center mb-8 text-[#003f5c]">Tesoros y Prioridades del Reino</h2>
+                        <div class="space-y-8">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                <div class="bg-white rounded-lg shadow-xl p-6">
+                                    <h3 class="text-xl font-bold text-center text-[#7a5195] mb-4">Tesoros en el Cielo</h3>
+                                    <div id="mateo-trigger" class="text-center cursor-pointer text-blue-600 font-semibold">Ver Pasaje</div>
+                                    <blockquote id="mateo-target" class="text-gray-700 mt-4 border-l-4 pl-4 italic hidden text-justify">"No guarden tesoros para ustedes aquí en la tierra... Más bien, guarden tesoros para ustedes en el cielo... pues donde esté tu tesoro, allí estará tu corazón".<br><span class="font-semibold not-italic">- Mateo 6:19-21</span></blockquote>
+                                </div>
+                                <div class="bg-white rounded-lg shadow-xl p-6">
+                                    <h3 class="text-xl font-bold text-center text-[#7a5195] mb-4">Humildad Radical</h3>
+                                    <div id="filipenses-trigger" class="text-center cursor-pointer text-blue-600 font-semibold">Ver Pasaje</div>
+                                    <blockquote id="filipenses-target" class="text-gray-700 mt-4 border-l-4 pl-4 italic hidden text-justify">"No sean egoístas; no traten de impresionar a nadie. Sean humildes, es decir, considerando a los demás como mejores que ustedes. No se ocupen solo de sus propios intereses, sino también procuren interesarse en los demás".<br><span class="font-semibold not-italic">- Filipenses 2:3-4</span></blockquote>
+                                </div>
+                                <div class="bg-white rounded-lg shadow-xl p-6">
+                                    <h3 class="text-xl font-bold text-center text-[#7a5195] mb-4">Advertencia Profética</h3>
+                                    <div id="timoteo-trigger" class="text-center cursor-pointer text-blue-600 font-semibold">Ver Pasaje</div>
+                                    <blockquote id="timoteo-target" class="text-gray-700 mt-4 border-l-4 pl-4 italic hidden text-justify">"...en los últimos días habrá tiempos muy difíciles, pues la gente solo tendrá amor por sí misma y por su dinero; serán fanfarrones y orgullosos; se burlarán de Dios; serán desobedientes a sus padres y mal agradecidos...".<br><span class="font-semibold not-italic">- 2 Timoteo 3:1-2</span></blockquote>
+                                </div>
+                            </div>
+                            <div class="flex justify-center">
+                                <div class="bg-white rounded-lg shadow-xl p-6 w-full md:w-2/3">
+                                    <h3 class="text-xl font-bold text-center text-[#7a5195] mb-4">La Historia del Aeropuerto</h3>
+                                    <div id="aeropuerto-trigger" class="text-center cursor-pointer text-blue-600 font-semibold">Ver Historia</div>
+                                    <blockquote id="aeropuerto-target" class="text-gray-700 mt-4 border-l-4 pl-4 italic hidden text-justify">
+                                        <p>La historia del aeropuerto trata sobre un incidente que ocurrió cuando un vuelo fue cancelado, lo que resultó en largas filas de pasajeros buscando reubicarse en otro vuelo para llegar a su destino. En medio de esta situación, un pasajero muy enojado intentó meterse a la fuerza en la fila, sin ninguna consideración por los demás. Al llegar al mostrador para hablar con la representante de la aerolínea, exigió un nuevo boleto para el siguiente vuelo disponible, pidiéndolo específicamente en primera clase. La señorita del mostrador le respondió pacientemente que lo atendería con gusto en el momento correcto, pero que primero estaban atendiendo a las personas que ya estaban en la fila. Le pidió que se uniera a la fila y entonces le ayudarían. El pasajero se puso aún más furioso y levantó la voz, preguntando: "¿Sabe usted quién soy yo?". En respuesta, la señorita sonrió pacientemente, tomó el micrófono público del mostrador y anunció: "Señores pasajeros, su atención por favor, tenemos un pasajero en la puerta 14 que no sabe quién es. Si alguien podría venir a ayudar a identificarlo, por favor repórtese a la puerta 14".</p>
+                                        <p class="mt-4">Esta anécdota se utiliza para ilustrar que, a diferencia del reino popular donde cada quien se pone primero a sí mismo, en el reino de Dios "otros van primero". En este reino, hay respeto, reverencia y una mentalidad de servicio hacia los demás, donde la gente llora con los que lloran y celebra con los que celebran. La influencia no es para presumir, sino para servir.</p>
+                                    </blockquote>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                
+                <div class="slide">
+                    <section id="enfoque">
+                        <h2 class="text-3xl font-bold text-center mb-8 text-[#ff764a]">Enfoque de la Vida</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                            <div class="bg-white rounded-lg shadow-xl p-6"><h3 class="text-2xl font-bold text-center text-[#ff764a] mb-4">El Mundo: "Yo, Yo, Yo"</h3><div class="chart-container"><canvas id="mundoEnfoqueChart"></canvas></div></div>
+                            <div class="bg-white rounded-lg shadow-xl p-6"><h3 class="text-2xl font-bold text-center text-[#7a5195] mb-4">El Reino: "Por Dios y para Dios"</h3><div class="chart-container"><canvas id="reinoEnfoqueChart"></canvas></div></div>
+                        </div>
+                    </section>
+                </div>
+
+                 <div class="slide">
+                    <section id="voces-eternidad">
+                        <h2 class="text-3xl font-bold text-center mb-8 text-[#003f5c]">Voces desde la Eternidad</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                            <div id="jobs-trigger" class="bg-white rounded-lg shadow-xl p-6 cursor-pointer flex flex-col justify-center items-center transition-transform duration-300 hover:scale-105">
+                                <h3 class="text-2xl font-bold text-center text-[#ff764a] mb-4">Steve Jobs: La Cima del Éxito</h3>
+                                <p class="text-center mt-4 text-sm text-blue-600 font-semibold animate-pulse">(Haz clic para leer su reflexión)</p>
+                                <blockquote id="jobs-target" class="text-gray-700 mt-4 border-l-4 pl-4 italic hidden text-justify">
+                                    <p>"He llegado a la cima del éxito en los negocios a los ojos de los demás mi vida ha sido el símbolo del éxito sin embargo aparte del trabajo tengo poca alegría finalmente mi riqueza no es más que un hecho al que estoy acostumbrado en este momento acostaba en la cama del hospital y recordando toda mi vida me doy cuenta de que todos los elogios y las riquezas de lo que yo estaba tan orgulloso se han convertido en algo insignificante ante la muerte inminente".</p>
+                                    <p class="mt-2">"Cuando creces te das cuenta que un reloj de tres mil dólares y un reloj de 30 dólares dice en la misma hora un carro de 150 mil dólares y otro de 30 mil te lleva en la misma distancia la verdadera felicidad no viene de las cosas materiales en este mundo".</p>
+                                    <p class="mt-2">"si viajas en primera clase o en clase económica si ese avión cae Los Dos clases caen igual".</p>
+                                </blockquote>
+                            </div>
+                            <div id="graham-trigger" class="bg-white rounded-lg shadow-xl p-6 cursor-pointer flex flex-col justify-center items-center transition-transform duration-300 hover:scale-105">
+                                <h3 class="text-2xl font-bold text-center text-[#7a5195] mb-4">Billy Graham: El Cambio de Domicilio</h3>
+                                 <p class="text-center mt-4 text-sm text-blue-600 font-semibold animate-pulse">(Haz clic para leer su reflexión)</p>
+                                <blockquote id="graham-target" class="text-gray-700 mt-4 border-l-4 pl-4 italic hidden text-justify">
+                                    "Un día leerán que Billy Graham está muerto, no crean una sola de esas palabras. Estaré más vivo de lo que alguna vez estuve. Sólo habré cambiado de domicilio. Habré entrado a la presencia de Dios."
+                                </blockquote>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                
+                <div class="slide">
+                    <section id="inclusion">
+                        <h2 class="text-3xl font-bold text-center mb-8 text-[#ffa600]">Inclusión</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="bg-white rounded-lg shadow-xl p-6">
+                                <h3 class="text-2xl font-bold text-center text-[#ff764a] mb-4">Lógica del Mundo</h3>
+                                <div class="flowchart">
+                                    <div class="flowchart-box">Persona</div><div class="flowchart-arrow">▼</div>
+                                    <div class="flowchart-box border-[#ff764a] text-[#ff764a]">¿Cumple las normas?</div><div class="flowchart-arrow">▼</div>
+                                    <div class="flowchart-split">
+                                        <div class="flowchart-path"><span class="font-bold text-green-600">SÍ</span><div class="flowchart-arrow">▼</div><div class="flowchart-box bg-green-100 border-green-400">Aceptado</div></div>
+                                        <div class="flowchart-path"><span class="font-bold text-red-600">NO</span><div class="flowchart-arrow">▼</div><div class="flowchart-box bg-red-100 border-red-400">Excluido / Etiquetado</div></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-lg shadow-xl p-6">
+                                <h3 class="text-2xl font-bold text-center text-[#7a5195] mb-4">Lógica del Reino</h3>
+                                <div class="flowchart">
+                                    <div class="flowchart-box">Persona</div><div class="flowchart-arrow">▼</div>
+                                    <div class="flowchart-box border-[#7a5195] text-[#7a5195]">¿Cansado y Agobiado?</div><div class="flowchart-arrow">▼</div>
+                                    <div class="flowchart-box bg-blue-100 border-blue-400">"Vengan a Mí"</div><div class="flowchart-arrow">▼</div>
+                                    <div class="flowchart-box bg-green-100 border-green-400">Bienvenido / Descanso</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="slide">
+                    <section id="reflexion-final">
+                        <h2 class="text-3xl font-bold text-center mb-8 text-[#003f5c]">Reflexión Final</h2>
+                        <div class="space-y-8 max-w-3xl mx-auto">
+                           <img src="https://i.imgur.com/dDYOrEm.png" alt="Logo de la marca" class="mx-auto h-48 w-auto mb-8">
+                            <div class="bg-white rounded-lg shadow-xl p-8">
+                                <p class="text-2xl text-center text-gray-800 font-semibold">¡Gracias por acompañarnos!</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="text-center mt-8 py-4">
+            <div class="flex justify-center items-center space-x-4">
+                <button id="prevBtn" class="nav-button">Anterior</button>
+                <span id="slide-counter" class="text-gray-600 font-semibold"></span>
+                <button id="nextBtn" class="nav-button">Siguiente</button>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slideCounter = document.getElementById('slide-counter');
+            let currentSlide = 0;
+
+            const initEnfoqueCharts = () => {
+                if (!Chart.getChart('mundoEnfoqueChart')) {
+                    new Chart(document.getElementById('mundoEnfoqueChart'), {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Yo Mismo', 'Mis Metas', 'Mis Deseos'],
+                            datasets: [{
+                                label: 'Enfoque de Vida',
+                                data: [70, 20, 10],
+                                backgroundColor: ['#ff764a', '#ef5675', '#ffa600'],
+                                hoverOffset: 4
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { position: 'bottom', labels: { font: { size: 14, family: 'Inter' } } },
+                                tooltip: { callbacks: { title: tooltipTitleCallback } }
+                            }
+                        }
+                    });
+                }
+                if (!Chart.getChart('reinoEnfoqueChart')) {
+                     new Chart(document.getElementById('reinoEnfoqueChart'), {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['Dios', 'Los Demás'],
+                            datasets: [{
+                                label: 'Enfoque de Vida',
+                                data: [80, 20],
+                                backgroundColor: ['#7a5195', '#374c80', '#003f5c'],
+                                hoverOffset: 4
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: { position: 'bottom', labels: { font: { size: 14, family: 'Inter' } } },
+                                tooltip: { callbacks: { title: tooltipTitleCallback } }
+                            }
+                        }
+                    });
+                }
+            };
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === index);
+                });
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index === slides.length - 1;
+                slideCounter.textContent = `${index + 1} / ${slides.length}`;
+
+                if (index !== 2) {
+                    const prophecyTarget = document.getElementById('prophecy-target');
+                    if (prophecyTarget && !prophecyTarget.classList.contains('hidden')) {
+                         prophecyTarget.classList.add('hidden');
+                    }
+                }
+                if (index !== 4) {
+                    const jesusProjectTarget = document.getElementById('jesus-project-target');
+                    if (jesusProjectTarget && !jesusProjectTarget.classList.contains('hidden')) {
+                         jesusProjectTarget.classList.add('hidden');
+                    }
+                }
+                 if (index !== 5) {
+                    const contextTarget = document.getElementById('context-target');
+                    if (contextTarget && !contextTarget.classList.contains('hidden')) {
+                        contextTarget.classList.add('hidden');
+                    }
+                }
+                 if (index !== 10) {
+                    ['mateo', 'filipenses', 'timoteo', 'aeropuerto'].forEach(id => {
+                        const target = document.getElementById(`${id}-target`);
+                        if(target && !target.classList.contains('hidden')) {
+                            target.classList.add('hidden');
+                        }
+                    });
+                }
+                if (index !== 11) {
+                    ['jobs', 'graham'].forEach(id => {
+                        const target = document.getElementById(`${id}-target`);
+                        if(target && !target.classList.contains('hidden')) {
+                            target.classList.add('hidden');
+                        }
+                    });
+                }
+                if (index === 12) { 
+                    initEnfoqueCharts();
+                }
+            }
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    showSlide(currentSlide);
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    showSlide(currentSlide);
+                }
+            });
+
+            showSlide(currentSlide);
+            
+            const proclamationTrigger = document.getElementById('proclamation-trigger');
+            const prophecyTarget = document.getElementById('prophecy-target');
+
+            if(proclamationTrigger && prophecyTarget) {
+                proclamationTrigger.addEventListener('click', () => {
+                    prophecyTarget.classList.toggle('hidden');
+                });
+            }
+
+            const johnMessageTrigger = document.getElementById('john-message-trigger');
+            const jesusProjectTarget = document.getElementById('jesus-project-target');
+
+            if(johnMessageTrigger && jesusProjectTarget) {
+                johnMessageTrigger.addEventListener('click', () => {
+                    jesusProjectTarget.classList.toggle('hidden');
+                });
+            }
+            
+            const gospelTrigger = document.getElementById('gospel-trigger');
+            const contextTarget = document.getElementById('context-target');
+
+            if(gospelTrigger && contextTarget) {
+                gospelTrigger.addEventListener('click', () => {
+                    contextTarget.classList.toggle('hidden');
+                });
+            }
+
+            ['mateo', 'filipenses', 'timoteo', 'aeropuerto', 'jobs', 'graham'].forEach(id => {
+                const trigger = document.getElementById(`${id}-trigger`);
+                const target = document.getElementById(`${id}-target`);
+                if(trigger && target) {
+                    trigger.addEventListener('click', () => {
+                        target.classList.toggle('hidden');
+                    });
+                }
+            });
+
+            const carouselItems = document.querySelectorAll('#media-carousel .carousel-item');
+            const carouselPrev = document.getElementById('carousel-prev');
+            const carouselNext = document.getElementById('carousel-next');
+            let currentCarouselIndex = 0;
+            let carouselInterval;
+
+            function showCarouselItem(index) {
+                carouselItems.forEach((item, i) => {
+                    item.classList.toggle('active', i === index);
+                });
+            }
+            
+            function nextCarouselItem() {
+                 currentCarouselIndex = (currentCarouselIndex < carouselItems.length - 1) ? currentCarouselIndex + 1 : 0;
+                 showCarouselItem(currentCarouselIndex);
+            }
+
+            function startCarousel() {
+                carouselInterval = setInterval(nextCarouselItem, 4000);
+            }
+
+            function stopCarousel() {
+                clearInterval(carouselInterval);
+            }
+
+            if (carouselItems.length > 0) {
+                carouselPrev.addEventListener('click', () => {
+                    stopCarousel();
+                    currentCarouselIndex = (currentCarouselIndex > 0) ? currentCarouselIndex - 1 : carouselItems.length - 1;
+                    showCarouselItem(currentCarouselIndex);
+                    startCarousel();
+                });
+
+                carouselNext.addEventListener('click', () => {
+                    stopCarousel();
+                    nextCarouselItem();
+                    startCarousel();
+                });
+                
+                startCarousel();
+            }
+
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) { return label.join(' '); }
+                return label;
+            };
+
+        });
+    </script>
+</body>
+</html>
